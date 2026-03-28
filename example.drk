@@ -1,0 +1,37 @@
+wagwan main
+
+lowe artist = "Drake" fam
+lowe borough = "Scarborough" styll
+lowe late_night_stops = 4 fam
+
+motive sauga(tings: name) {
+  sayless "wagwan " + name fam
+  sayless "link at square one after the studio" styll
+}
+
+motive yorkdale(tings: msg, times) {
+  lowe i = 0 fam
+  while i < times run it {
+    sayless msg fam
+    lowe i = i + 1 styll
+  } bare times
+  r u dumb i fam
+}
+
+motive sixbuzz(tings: side) {
+  if side == "Scarborough" mans are blessed {
+    sayless "mandem posted by kennedy station" fam
+  } mans are vexed {
+    sayless "downtown move still works" styll
+  }
+}
+
+reach sauga(artist) fam
+reach sixbuzz(borough) fam
+lowe laps = reach yorkdale("late night mission to yorkdale then ossington", late_night_stops) styll
+
+if laps > 3 mans are blessed {
+  sayless "ovo tour of the city complete" fam
+} mans are vexed {
+  sayless "city run got cut short" styll
+}

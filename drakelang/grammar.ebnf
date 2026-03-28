@@ -1,0 +1,142 @@
+@@grammar::DrakeLang
+
+start = ws wagwan main body:statements $ ;
+
+statements = { statement } ;
+
+statement
+    =
+    | function_def
+    | if_stmt
+    | while_stmt
+    | assign_stmt
+    | print_stmt
+    | return_stmt
+    | call_stmt
+    ;
+
+function_def
+    =
+    motive name:identifier lparen tings colon params:[param_list] rparen lbrace
+        body:statements
+    rbrace
+    ;
+
+param_list = items+:identifier { comma items+:identifier } ;
+
+if_stmt
+    =
+    kw_if condition:expression mans are blessed lbrace
+        then_body:statements
+    rbrace
+    else_body:[ mans are vexed lbrace else_branch:statements rbrace ]
+    ;
+
+while_stmt
+    =
+    kw_while condition:expression run it lbrace
+        body:statements
+    rbrace bare times
+    ;
+
+assign_stmt = lowe name:identifier equals value:expression terminator ;
+print_stmt = sayless value:expression terminator ;
+return_stmt = r_kw u_kw dumb value:expression terminator ;
+call_stmt = call:call_expr terminator ;
+
+terminator = ws /(fam|styll)\b/ ;
+
+expression = comparison ;
+
+comparison
+    =
+    left:addition
+    rest:{
+        op:comparator
+        right:addition
+    }
+    ;
+
+comparator = ws /(==|!=|>=|<=|>|<)/ ;
+
+addition
+    =
+    left:multiplication
+    rest:{
+        op:add_op
+        right:multiplication
+    }
+    ;
+
+add_op = ws /(\+|-)/ ;
+
+multiplication
+    =
+    left:unary
+    rest:{
+        op:mul_op
+        right:unary
+    }
+    ;
+
+mul_op = ws /(\*|\/)/ ;
+
+unary
+    =
+    | op:unary_op value:unary
+    | primary
+    ;
+
+unary_op = ws /(\+|-)/ ;
+
+primary
+    =
+    | call_expr
+    | literal
+    | identifier
+    | lparen @:expression rparen
+    ;
+
+call_expr = reach name:identifier lparen args:[arg_list] rparen ;
+arg_list = items+:expression { comma items+:expression } ;
+
+literal
+    =
+    | string
+    | number
+    ;
+
+wagwan = ws 'wagwan' ;
+main = ws 'main' ;
+motive = ws 'motive' ;
+tings = ws 'tings' ;
+lowe = ws 'lowe' ;
+sayless = ws 'sayless' ;
+reach = ws 'reach' ;
+kw_if = ws 'if' ;
+kw_while = ws 'while' ;
+mans = ws 'mans' ;
+are = ws 'are' ;
+blessed = ws 'blessed' ;
+vexed = ws 'vexed' ;
+run = ws 'run' ;
+it = ws 'it' ;
+bare = ws 'bare' ;
+times = ws 'times' ;
+r_kw = ws 'r' ;
+u_kw = ws 'u' ;
+dumb = ws 'dumb' ;
+
+lparen = ws '(' ;
+rparen = ws ')' ;
+lbrace = ws '{' ;
+rbrace = ws '}' ;
+comma = ws ',' ;
+colon = ws ':' ;
+equals = ws '=' ;
+
+number = ws @:/-?\d+(?:\.\d+)?/ ;
+string = ws @:/"(?:[^"\\]|\\.)*"/ ;
+identifier = ws @:/[A-Za-z_][A-Za-z0-9_]*/ ;
+
+ws = /(?:\s+|#.*(?:\n|$))*/ ;
